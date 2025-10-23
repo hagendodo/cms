@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 // Import pages using absolute paths
 import LoginPage from '@/pages/auth/login-page';
 import HomePage from '@/pages/home/home-page';
+import { ProductPage as HomeProductPage } from './pages/home/product-page';
+import { ArticlePage as HomeArticlePage } from './pages/home/article-page';
 import DashboardPage from '@/pages/dashboard/dashboard-page';
 
 // Import the new ProtectedRoute component
@@ -28,6 +30,8 @@ function App() {
         {/* === Public Routes === */}
         {/* These routes are accessible to everyone */}
         <Route path="/" element={<HomePage />} />
+        <Route path="/products" element={<HomeProductPage />} />
+        <Route path="/articles" element={<HomeArticlePage />} />
         <Route path="/login" element={<LoginPage />} />
 
         {/* === Protected Routes === */}
