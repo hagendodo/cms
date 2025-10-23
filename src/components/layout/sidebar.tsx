@@ -11,10 +11,10 @@ import {
 import { useLocation } from 'react-router-dom';
 
 const navItems = [
-    { href: '/dashboard', label: 'Dashboard', icon: LayoutGrid },
-    { href: '/dashboard/users', label: 'Users', icon: Users },
-    { href: '/dashboard/analytics', label: 'Analytics', icon: BarChart2 },
-    { href: '/dashboard/settings', label: 'Settings', icon: Settings },
+    { href: '/admin', label: 'Dashboard', icon: LayoutGrid },
+    { href: '/admin/users', label: 'Users', icon: Users },
+    { href: '/admin/analytics', label: 'Analytics', icon: BarChart2 },
+    { href: '/admin/settings', label: 'Settings', icon: Settings },
 ];
 
 // Komponen NavLink Internal

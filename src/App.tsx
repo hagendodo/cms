@@ -23,7 +23,7 @@ function App() {
           Otherwise, they will be redirected to the 'redirectPath' (defaulting to '/').
         */}
         <Route element={<ProtectedRoute redirectPath="/" />}>
-          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/admin" element={<DashboardPage />} />
           {/* You can add more protected routes here, e.g.: */}
           {/* <Route path="/profile" element={<ProfilePage />} /> */}
           {/* <Route path="/settings" element={<SettingsPage />} /> */}

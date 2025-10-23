@@ -32,7 +32,7 @@ const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen }) => {
 
             // Timer untuk pengalihan otomatis
             const redirectTimer = setTimeout(() => {
-                navigate('/dashboard', { replace: true });
+                navigate('/admin', { replace: true });
             }, 4000); // 4 detik
 
             // Fungsi cleanup untuk membersihkan timer jika komponen unmount
@@ -50,7 +50,7 @@ const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen }) => {
 
     // Fungsi untuk mengalihkan secara manual (jika pengguna mengklik tombol)
     const handleRedirectNow = () => {
-        navigate('/dashboard', { replace: true });
+        navigate('/admin', { replace: true });
     };
 
     return (
