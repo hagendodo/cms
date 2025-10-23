@@ -75,7 +75,7 @@ const Header: React.FC = () => {
                             </div>
                             <div className="h-px bg-gray-100"></div>
                             <button
-                                onClick={() => navigate('/dashboard/profile')} // Contoh
+                                onClick={() => navigate('/admin/profile')} // Contoh
                                 className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100"
                                 role="menuitem"
                             >
