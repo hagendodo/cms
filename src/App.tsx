@@ -7,6 +7,7 @@ import DashboardPage from '@/pages/dashboard/dashboard-page';
 
 // Import the new ProtectedRoute component
 import ProtectedRoute from '@/components/protected-route';
+import ProfilePage from './pages/profile/profile-page';
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
         */}
         <Route element={<ProtectedRoute redirectPath="/" />}>
           <Route path="/admin" element={<DashboardPage />} />
+          <Route path="/admin/profile" element={<ProfilePage />} />
           {/* You can add more protected routes here, e.g.: */}
           {/* <Route path="/profile" element={<ProfilePage />} /> */}
           {/* <Route path="/settings" element={<SettingsPage />} /> */}
