@@ -11,6 +11,12 @@ import ProfilePage from './pages/profile/profile-page';
 import ProductPage from './pages/admin/products/product-page';
 import CreateProductPage from './pages/admin/products/create-product-page';
 import EditProductPage from './pages/admin/products/edit-product-page';
+import ArticlePage from './pages/admin/articles/article-page';
+import CreateArticlePage from './pages/admin/articles/create-article-page';
+import EditArticlePage from './pages/admin/articles/edit-article-page';
+import BannerPage from './pages/admin/banners/banner-page';
+import CreateBannerPage from './pages/admin/banners/create-banner-page';
+import EditBannerPage from './pages/admin/banners/edit-banner-page';
 
 function App() {
   return (
@@ -32,6 +38,12 @@ function App() {
           <Route path="/admin/products" element={<ProductPage />} />
           <Route path="/admin/products/create" element={<CreateProductPage />} />
           <Route path="/admin/products/edit/:id" element={<EditProductPage />} />
+          <Route path="/admin/articles" element={<ArticlePage />} />
+          <Route path="/admin/articles/create" element={<CreateArticlePage />} />
+          <Route path="/admin/articles/edit/:id" element={<EditArticlePage />} />
+          <Route path="/admin/banners" element={<BannerPage />} />
+          <Route path="/admin/banners/create" element={<CreateBannerPage />} />
+          <Route path="/admin/banners/edit/:id" element={<EditBannerPage />} />
           {/* You can add more protected routes here, e.g.: */}
           {/* <Route path="/profile" element={<ProfilePage />} /> */}
           {/* <Route path="/settings" element={<SettingsPage />} /> */}
