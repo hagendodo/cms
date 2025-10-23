@@ -2,28 +2,37 @@ import React from 'react';
 import { useUiStore } from '@/stores/ui-store';
 import { cn } from '@/lib/utils';
 import {
-    BarChart2,
-    Settings,
     Shield,
     LayoutGrid,
-    Users,
+    Package, // Diubah dari Users
+    Image, // Diubah dari BarChart2
+    FileText, // Diubah dari Settings
+    Tags, // Ikon baru
 } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 
+// navItems diperbarui sesuai permintaan
 const navItems = [
     { href: '/admin', label: 'Dashboard', icon: LayoutGrid },
-    { href: '/admin/users', label: 'Users', icon: Users },
-    { href: '/admin/analytics', label: 'Analytics', icon: BarChart2 },
-    { href: '/admin/settings', label: 'Settings', icon: Settings },
+    { href: '/admin/products', label: 'Products', icon: Package },
+    { href: '/admin/banners', label: 'Banners', icon: Image },
+    { href: '/admin/articles', label: 'Articles', icon: FileText },
+    { href: '/admin/tags', label: 'Tags', icon: Tags },
 ];
 
 // Komponen NavLink Internal
 const NavLink: React.FC<{
-    item: typeof navItems[0];
+    item: (typeof navItems)[0];
     isCollapsed: boolean;
 }> = ({ item, isCollapsed }) => {
     const { pathname } = useLocation();
-    const isActive = pathname === item.href;
+    // Logika isActive diubah untuk menangani 'prefix'
+    // /admin/products/new akan tetap mengaktifkan /admin/products
+    // Kecuali untuk dashboard, yang harus sama persis
+    const isActive =
+        item.href === '/admin'
+            ? pathname === item.href
+            : pathname.startsWith(item.href);
 
     return (
         <a
