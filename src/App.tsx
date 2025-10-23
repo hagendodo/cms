@@ -17,6 +17,9 @@ import EditArticlePage from './pages/admin/articles/edit-article-page';
 import BannerPage from './pages/admin/banners/banner-page';
 import CreateBannerPage from './pages/admin/banners/create-banner-page';
 import EditBannerPage from './pages/admin/banners/edit-banner-page';
+import TagPage from './pages/admin/tags/tag-page';
+import CreateTagPage from './pages/admin/tags/create-tag-page';
+import EditTagPage from './pages/admin/tags/edit-tag-page';
 
 function App() {
   return (
@@ -44,6 +47,9 @@ function App() {
           <Route path="/admin/banners" element={<BannerPage />} />
           <Route path="/admin/banners/create" element={<CreateBannerPage />} />
           <Route path="/admin/banners/edit/:id" element={<EditBannerPage />} />
+          <Route path="/admin/tags" element={<TagPage />} />
+          <Route path="/admin/tags/create" element={<CreateTagPage />} />
+          <Route path="/admin/tags/edit/:id" element={<EditTagPage />} />
           {/* You can add more protected routes here, e.g.: */}
           {/* <Route path="/profile" element={<ProfilePage />} /> */}
           {/* <Route path="/settings" element={<SettingsPage />} /> */}
