@@ -1,9 +1,8 @@
 import React from 'react';
 import { useAuthStore } from '@/pages/auth/use-auth-store';
-import { useNavigate } from 'react-router-dom'; // 1. Import useNavigate
+import { useNavigate } from 'react-router-dom';
 
 const LoginPage: React.FC = () => {
-    // 2. Initialize the navigate function
     const navigate = useNavigate();
 
     // Get state and actions from the Zustand store
@@ -16,13 +15,13 @@ const LoginPage: React.FC = () => {
         setPassword,
         setIsLoading,
         setError,
+        setToken, // Get the new setToken action
     } = useAuthStore();
 
     // --- Mocked Login Logic ---
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault(); // Prevent default form submission
 
-        // Clear previous errors and set loading state (using store actions)
         setError(null);
         setIsLoading(true);
 
@@ -34,13 +33,20 @@ const LoginPage: React.FC = () => {
 
             if (email === MOCK_EMAIL && password === MOCK_PASSWORD) {
                 // Successful login
+                const mockToken = 'mocked-jwt-token';
                 console.log('Login successful!', { email });
-                localStorage.setItem('authToken', 'mocked-jwt-token');
+
+                // 1. Set token in localStorage for persistence
+                localStorage.setItem('authToken', mockToken);
+
+                // 2. Set token in Zustand store for global state
+                setToken(mockToken);
+
                 alert('Login Successful!');
                 setIsLoading(false);
                 setPassword(''); // Clear password on success
 
-                // 3. Use the navigate function for redirection
+                // 3. Redirect to dashboard
                 navigate('/dashboard', { replace: true });
             } else {
                 // Failed login
@@ -58,7 +64,6 @@ const LoginPage: React.FC = () => {
                     Login to Your Account
                 </h2>
 
-                {/* Pass the handleSubmit function to the form's onSubmit event */}
                 <form onSubmit={handleSubmit}>
                     {/* Email Input */}
                     <div className="mb-4">
@@ -75,10 +80,9 @@ const LoginPage: React.FC = () => {
                             className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500"
                             placeholder="you@example.com"
                             required
-                            // Bind value and onChange handler to the store
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            disabled={isLoading} // Disable input when loading
+                            disabled={isLoading}
                         />
                     </div>
 
@@ -102,10 +106,9 @@ const LoginPage: React.FC = () => {
                             className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500"
                             placeholder="••••••••"
                             required
-                            // Bind value and onChange handler to the store
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            disabled={isLoading} // Disable input when loading
+                            disabled={isLoading}
                         />
                     </div>
 
@@ -121,7 +124,7 @@ const LoginPage: React.FC = () => {
                         <button
                             type="submit"
                             className="flex w-full justify-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                            disabled={isLoading} // Disable button when loading
+                            disabled={isLoading}
                         >
                             {isLoading ? 'Signing in...' : 'Sign in'}
                         </button>
